@@ -1,0 +1,32 @@
+name: Build Kernel spesn 4.19 BPF+EROFS
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  Build-Kernel:
+    strategy:
+      fail-fast: false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Build Kernel spesn 4.19 BPF+EROFS
+        uses: dabao1955/kernel_build_action@main
+        with:
+          kernel-url: https://github.com/nightofnoreturn/spesn-kernel
+          kernel-dir: msm-4.19
+          kernel-branch: main
+          config: vendor/spes-perf_defconfig
+          arch: arm64
+          aosp-gcc: true
+          aosp-clang: true
+          ksu-other: false
+          ksu-url: https://github.com/KernelSU-Next/KernelSU-Next
+          aosp-clang-version: r596125
+          anykernel3: true
+          anykernel3-url: https://github.com/muralivijay/AnyKernel3
+          extra-cmd: LLVM=1 LLVM_IAS=1
